@@ -26,6 +26,7 @@ export const NOTIFICATION_KINDS = [
   "new_lead",
   "message_from_team",
   "message_from_client",
+  "source_request",
 ] as const;
 export type NotificationKind = (typeof NOTIFICATION_KINDS)[number];
 
@@ -44,6 +45,7 @@ export const KIND_CATEGORY: Record<NotificationKind, Category> = {
   new_lead: "leads",
   message_from_team: "messages",
   message_from_client: "messages",
+  source_request: "leads",
 };
 
 const CLIENT_CATEGORIES: readonly Category[] = ["proposals", "projects", "deliverables", "files", "messages"];
@@ -67,7 +69,7 @@ const CATEGORY_TEXT: Record<
     messages: { label: "Messages", description: "When the team writes to you." },
   },
   staff: {
-    leads: { label: "Leads", description: "New enquiries and project requests." },
+    leads: { label: "Leads", description: "New enquiries, project requests and source code requests." },
     proposals: { label: "Proposals", description: "When a client accepts or declines a proposal." },
     deliverables: { label: "Deliverables", description: "When a client approves or asks for changes." },
     messages: { label: "Messages", description: "When a client writes on one of your projects." },

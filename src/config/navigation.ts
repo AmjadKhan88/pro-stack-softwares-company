@@ -85,6 +85,13 @@ export const adminNav: NavGroup[] = [
         ready: true,
         anyOf: ["projects.read.all", "projects.read.assigned"],
       },
+      {
+        label: "Source code",
+        href: "/admin/source-code",
+        icon: "inbox",
+        ready: true,
+        anyOf: ["leads.manage"],
+      },
     ],
   },
   {

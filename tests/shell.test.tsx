@@ -52,6 +52,7 @@ describe("navigation shells", () => {
       "/admin/projects",
       "/admin/proposals",
       "/admin/seo",
+      "/admin/source-code",
       "/admin/users",
       "/contact",
       "/faq",

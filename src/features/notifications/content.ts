@@ -91,5 +91,8 @@ export function buildContent(
         label,
         projectId ? `/admin/projects/${projectId}/messages` : "/admin/projects",
       );
+
+    case "source_request":
+      return make("New source code request", label, id ? `/admin/source-code/${id}` : "/admin/source-code");
   }
 }

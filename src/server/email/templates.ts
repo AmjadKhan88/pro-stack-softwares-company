@@ -1,5 +1,5 @@
 import { siteConfig } from "@/config/site";
-
+import { SUPPORT_WHATSAPP_URL } from "@/config/payments";
 export interface EmailContent {
   subject: string;
   html: string;
@@ -116,5 +116,61 @@ export function notificationEmail({ title, url }: { title: string; url: string }
     subject: `${title} · ${siteConfig.name}`,
     html: layout({ heading: title, intro, actionLabel: "Open", url, footnote }),
     text: `${title}\n\n${intro}\n\n${url}\n\n${footnote}`,
+  };
+}
+
+/** Emails to a source code buyer. The name can only contain letters, so nothing here can be abused as markup. */
+export function sourceRequestEmail(
+  kind: "received" | "approved" | "rejected",
+  details: {
+    name: string;
+    reference: string;
+    projectTitle: string;
+    showcaseUrl: string;
+    whatsappUrl: string;
+  },
+): EmailContent {
+  const { name, reference, projectTitle } = details;
+  const footnote = "If you didn't make this request, you can ignore this email.";
+
+  if (kind === "received") {
+    const intro = `Hi ${name}, thank you for your request for the source code of ${projectTitle}. We check each payment by hand and will email you once it is confirmed. Your reference is ${reference}.`;
+    return {
+      subject: `We received your request ${reference} · ${siteConfig.name}`,
+      html: layout({
+        heading: "We received your request",
+        intro,
+        actionLabel: "See more projects",
+        url: details.showcaseUrl,
+        footnote,
+      }),
+      text: `We received your request\n\n${intro}\n\n${details.showcaseUrl}\n\n${footnote}`,
+    };
+  }
+  if (kind === "approved") {
+    const intro = `Hi ${name}, we have confirmed your payment for ${projectTitle} (reference ${reference}). We will email the source code to this address shortly.`;
+    return {
+      subject: `Payment confirmed ${reference} · ${siteConfig.name}`,
+      html: layout({
+        heading: "Payment confirmed",
+        intro,
+        actionLabel: "Message us on WhatsApp",
+        url: details.whatsappUrl,
+        footnote,
+      }),
+      text: `Payment confirmed\n\n${intro}\n\n${details.whatsappUrl}\n\n${footnote}`,
+    };
+  }
+  const intro = `Hi ${name}, we could not confirm your payment for ${projectTitle} (reference ${reference}). If you have paid, please message us on WhatsApp with your payment screenshot and this reference so we can sort it out.`;
+  return {
+    subject: `About your request ${reference} · ${siteConfig.name}`,
+    html: layout({
+      heading: "We couldn't confirm your payment",
+      intro,
+      actionLabel: "Message us on WhatsApp",
+      url: details.whatsappUrl,
+      footnote,
+    }),
+    text: `We couldn't confirm your payment\n\n${intro}\n\n${details.whatsappUrl}\n\n${footnote}`,
   };
 }

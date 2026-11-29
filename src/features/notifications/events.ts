@@ -327,3 +327,22 @@ export async function notifyMessage(input: {
     input.session,
   );
 }
+
+/** A buyer asked for a project's source code. Created inside the request's own transaction. */
+export async function notifyNewSourceRequest(
+  request: { id: string; label: string },
+  session?: ClientSession,
+): Promise<void> {
+  await deliver(
+    {
+      kind: "source_request",
+      recipients: await staffIdsWith("leads.manage"),
+      facts: { id: request.id, label: request.label },
+      entityType: "source_order",
+      entityId: request.id,
+    },
+    undefined,
+    undefined,
+    session ?? null,
+  );
+}
