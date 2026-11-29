@@ -3,6 +3,8 @@
 export const ORDER_STATUSES = ["pending", "approved", "sent", "rejected"] as const;
 export type OrderStatus = (typeof ORDER_STATUSES)[number];
 
+export const ORDER_ALLOWED = allowedTransitions;
+
 export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
   pending: "Pending",
   approved: "Payment received",
